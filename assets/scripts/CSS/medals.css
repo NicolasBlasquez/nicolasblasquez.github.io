@@ -19,27 +19,6 @@
     gap: 1rem;
 }
 
-.seeMore {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    aspect-ratio: 1;
-    border: var(--bright) solid;
-    border-radius: 1rem;
-    cursor: pointer;
-    background-image: url("../../icons/plus.svg");
-    background-size: 60%;
-    background-position: center;
-}
-
-.knowledge:has(#knowledgeInput:checked) .seeMore {
-    background-image: url("../../icons/minus.svg");
-}
-
-.knowledge:has(#knowledgeInput:checked) .medal:nth-child(2) ~ .medal {
-    display: flex;
-}
-
 .medal {
     aspect-ratio: 1;
     display: flex;
@@ -47,10 +26,6 @@
     align-items: center;
     opacity: 0.6;
     transition: ease-in-out 0.2s;
-}
-
-.medal:nth-child(2) ~ .medal {
-    display: none;
 }
 
 .medal svg {

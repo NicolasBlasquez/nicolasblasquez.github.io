@@ -49,9 +49,8 @@ body {
 }
 
 body>div {
-    padding: 0.9rem;
+    padding: 1rem;
     display: flex;
-    overflow-y: scroll;
     flex-flow: row wrap;
     align-items: flex-start;
     gap: 1rem;
