@@ -1,0 +1,11 @@
+.articleDivisor {
+    display: flex;
+    align-items: stretch;
+    border: solid var(--bright) 1px;
+    border-radius: 0.5rem;
+    background-color: var(--secondary);
+    padding: 0 1.5rem;
+    color: var(--bright);
+    font-weight: 100;
+    font-size: 1.1rem;
+}
