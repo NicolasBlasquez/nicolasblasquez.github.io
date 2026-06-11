@@ -10,7 +10,7 @@
 const ARTICLE_CONTAINER = document.querySelector("main");
 let i = 0;
 
-function ArticleWebComponent({ classes = ["other"], title = "Example", link1 = "", link2 = "", image, description = "<h1>This proyect has no description</h1>" }) {
+function ArticleWebComponent({ classes = ["other"], title = "Example", link1 = "", link2 = "", image }) {
     ARTICLE_CONTAINER.append(Object.assign(document.createElement("article"), {
         classList: `article${i} proyectArticle ` + classes.join(" "),
         innerHTML: `<div class='actions'>
@@ -23,23 +23,12 @@ function ArticleWebComponent({ classes = ["other"], title = "Example", link1 = "
 }
 
 ArticleWebComponent({
-    classes: ["entertainment", "unfinished"],
+    classes: ["entertainment", "unfinished", "new"],
     title: "Space Dog",
     link1: "https://nicolasblasquez.github.io/SpaceDogLegacy/",
     link2: "https://github.com/NicolasBlasquez/SpaceDogLegacy",
     image: "assets/pictures/spaceDog.png"
 });
-
-// Separator
-
-const DIVISOR = Object.assign(document.createElement("div"), {
-    classList: `articleDivisor`,
-    innerHTML: `<p>Resources I used</p>`,
-});
-
-DIVISOR.style.gridColumn = `1 / -1`;
-
-ARTICLE_CONTAINER.append(DIVISOR);
 
 const SEARCH_BAR = document.querySelector(".searchBar");
 const ARTICLES = document.querySelectorAll(".proyectArticle");
@@ -85,4 +74,30 @@ function search() {
 
 FILTER_BUTTON.addEventListener("input", () => {
     FILTERS.forEach(e => { e.checked = false; });
+});
+
+// Divisor
+
+const DIVISOR = Object.assign(document.createElement("div"), {
+    classList: `articleDivisor`,
+    innerHTML: `<h2>Recursos que utilizé</h2>`,
+});
+
+DIVISOR.style.gridColumn = `1 / -1`;
+
+ARTICLE_CONTAINER.append(DIVISOR);
+
+function ResourceWebComponent({ title = "Example", link = "", image }) {
+    ARTICLE_CONTAINER.append(Object.assign(document.createElement("article"), {
+        classList: `resourceArticle resource${i}`,
+        innerHTML: `<div class='actions'><a href='${link}'> <h1 class='title'>${title}</h1></a></div>
+                    <style>.resource${i}::before {background-image: url('${image}');}</style>`
+    }));
+    i++;
+}
+
+ResourceWebComponent({
+    title: `Boostrap Icons`,
+    link: `https://icons.getbootstrap.com/`,
+    image: `assets/pictures/bootstrapIcons.png`,
 });

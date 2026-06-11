@@ -119,11 +119,3 @@
 .bronze svg * {
     fill: var(--bronze);
 }
-
-.new h1::after {
-    content: "NEW";
-    color: var(--gold-primary);
-    font-size: 0.7rem;
-    font-weight: bold;
-    margin: -0.7rem 0.4rem 0.4rem 0.4rem;
-}
