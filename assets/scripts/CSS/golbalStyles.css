@@ -48,7 +48,7 @@ body {
     font-family: Roboto;
 }
 
-body>div {
+.container {
     padding: 1rem;
     display: flex;
     flex-flow: row wrap;
@@ -64,6 +64,7 @@ span {
 footer {
     padding: 1.5rem;
     background-color: var(--dark);
+    width: 100svw;
 }
 
 a {
@@ -72,6 +73,16 @@ a {
 
 h3 {
     margin: 0;
+}
+
+a.link::after {
+    content: "";
+    display: inline-block;
+    height: 0.8rem;
+    aspect-ratio: 1;
+    background-image: url("../../icons/link.svg");
+    background-size: 100%;
+    margin-left: 0.3rem;
 }
 
 .gradientFont {
@@ -84,4 +95,18 @@ h3 {
     background-image: radial-gradient(circle, var(--bright) 1px, rgba(0, 0, 0, 0) 1px);
     background-size: 0.83rem 0.83rem;
     background-repeat: repeat;
+}
+
+table {
+    margin: 1rem 0 1rem 0;
+    border-collapse: collapse;
+    border: solid 1px var(--ternary);
+}
+th {
+    background-color: var(--ternary);
+}
+th, td {
+    padding: 0.5rem;
+    
+    border: solid 1px var(--ternary);
 }

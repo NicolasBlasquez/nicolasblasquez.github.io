@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../assets/scripts/CSS/golbalStyles.css">
+    <title>PSU</title>
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            max-width: 50rem;
+        }
+        header h1 {
+            margin-bottom: 0.5rem;
+        }
+        header h2 {
+            opacity: 40%;
+            margin-top: 0;
+        }
+        main {
+            display: flex;
+            width: 100%;
+            flex-direction: column;
+        }
+
+        ul {
+            margin-top: 0;
+        }
+        li {
+            padding-left: 1rem;
+            border-left: solid 2px var(--bright);
+        }
+
+        .table {
+            display: grid;
+            grid-template-columns: 5rem 1fr;
+        }
+        .table>div {
+            padding: 1rem;
+        }
+        .e-elements {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            aspect-ratio: 1;
+            height: 5rem;
+        }
+        .e-elements>img {
+            width: 100%;
+        }
+
+        .e-elements-description {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .renderer-container canvas {
+            aspect-ratio: 1 !important;
+            width: 30rem;
+            max-width: 100% !important;
+            height: auto !important;
+            border-radius: 0.5rem;
+        }
+
+        .visualize {
+            background-image: url("assets/eye-slash.svg");
+            display: flex;
+            aspect-ratio: 1;
+            width: 1rem;
+            cursor: pointer;
+        }
+        .visualize:has(input:checked) {
+            background-image: url("assets/eye.svg");
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Fuente de alimentación de laboratorio</h1>
+            <h2>A partir de un PSU</h2>
+        </header>
+        <main>
+            <p>
+                Las fuentes de alimentación de computadoras de escritorio resultan prácticas para ser utilizadas como fuentes de laboratorio haciéndole ciertas modificaciones. Son capaces de generar salidas de 3.3, 5, 12, -12 y, en el caso de fuentes más antiguas, -5 voltios, lo que permite alimentar diversos circuitos de corriente continua con facilidad.
+            </p>
+            <p>
+                En 1995, Intel desarrolló una especificación denominada <i>Advanced Technology Extended</i> (o ATX) como extensión de las especificaciones dictadas por IBM en 1984. Esta especificación permitió estandarizar diversos aspectos de placas madre, gabinetes y fuentes de alimentación de las actuales computadoras de escritorio.
+            </p>
+            <p>
+                En el caso de las fuentes de alimentación, la normativa ATX 2.01 establece un estándar para el tamaño de su gabinete y el código de colores de los cables de salida. El tamaño del gabinete según la normativa es de 150mm x 146mm x 86mm. Además, la fuente utilizada en este proyecto tiene en consideración la normativa ATX versión 2.01, pero en el caso de que el lector considere hacer su propia fuente de laboratorio, recomiendo leer las especificaciones de la fuente de alimentación utilizada con su respectiva documentación.
+            </p>
+            <p>
+                Por último, es importante resaltar que la normativa ATX 2.01 exige que las fuentes de alimentación presenten protecciones contra cortocircuitos y sobrecarga total. Esto quiere decir que las fuentes con esta normativa no protegerá ante sobrecargas en los rieles individualmente, por lo que es importante leer las especificaciones puntuales de la fuente con respecto a la corriente máxima de cada salida. Esto no supone problemas para fuentes de alimentación con normativas ATX 3 en adelante
+            </p>
+
+            <h2>Código de color para fuentes de alimentación ATX</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Color</th>
+                        <th>Significado</th>
+                        <th>Abreviatura</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="background-color: black;"></td>
+                        <td>Negativo (0 voltios)</td>
+                        <td>COM</td>
+                    </tr>
+                    <tr>
+                        <td style="background-color: orange;"></td>
+                        <td>3.3 voltios</td>
+                        <td>3.3v</td>
+                    </tr>
+                    <tr>
+                        <td style="background-color: red;"></td>
+                        <td>5 voltios</td>
+                        <td>5v</td>
+                    </tr>
+                    <tr>
+                        <td style="background-color: yellow;"></td>
+                        <td>12 voltios</td>
+                        <td>12v</td>
+                    </tr>
+                    <tr>
+                        <td style="background-color: whitesmoke;"></td>
+                        <td>-5 voltios</td>
+                        <td>-5v</td>
+                    </tr>
+                    <tr>
+                        <td style="background-color: blue;"></td>
+                        <td>-12 voltios</td>
+                        <td>-12v</td>
+                    </tr>
+                    <tr>
+                        <td style="background-color: purple;"></td>
+                        <td>5 voltios USB</td>
+                        <td>5Vsb</td>
+                    </tr>
+                    <tr>
+                        <td style="background-color: limegreen;"></td>
+                        <td>Encendido</td>
+                        <td>PS-ON</td>
+                    </tr>
+                    <tr>
+                        <td style="background-color: gray;"></td>
+                        <td>Estado (5V)</td>
+                        <td>POK</td>
+                    </tr>
+                    <tr>
+                        <td style="background-color: saddlebrown;"></td>
+                        <td>Retroalimentación 3.3 voltios</td>
+                        <td>3.3v sense</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>
+                Las salidas con tensión definida (3.3v, 5v, 12v, -5v y -12v) resultan suficientes para la mayoría de proyectos de electrónica. Sin embargo, se utilizará un regulador de tensión para poder obtener diversos valores de tensión con el fin de añadir flexibilidad a la fuente de laboratorio.
+            </p>
+            <p>
+
+            </p>
+
+            <h2>Elementos utilizados</h2>
+            <div class="table">
+                <div class="e-elements">
+                    <img src="assets/KIT-BORBAF-05.png" alt="">
+                </div>
+                <div class="e-elements-description">
+                    Conectores banana hembra KIT-BORBAF-05
+                </div>
+
+                <div class="e-elements">
+                    <img src="assets/JK-BAN01.png" alt="">
+                </div>
+                <div class="e-elements-description">
+                    Conectores banana hembra JK-BAN01
+                </div>
+
+                <div class="e-elements">
+                    <img src="assets/XY-SK35H.png" alt="">
+                </div>
+                <div class="e-elements-description">
+                    Regulador de tensión XY-SK35H
+                </div>
+
+                <div class="e-elements">
+                    <img src="assets/PETG.png" alt="">
+                </div>
+                <div class="e-elements-description">
+                    Filamento PETG colores a elección
+                </div>
+
+                <div class="e-elements">
+                    <img src="assets/USB.png" alt="">
+                </div>
+                <div class="e-elements-description">
+                    Conector USB A Hembra
+                </div>
+
+                <div class="e-elements">
+                    <img src="assets/LED.png" alt="">
+                </div>
+                <div class="e-elements-description">
+                    Led indicador verde
+                </div>
+
+                <div class="e-elements">
+                    <img src="assets/Tornillos-3mm.png" alt="">
+                </div>
+                <div class="e-elements-description">
+                    Tornillos de chapa 3.5mm x 16mm
+                </div>
+            </div>
+
+            <p>
+                Utilizé un conector USB A hembra simple, aunque es mejor utilizar uno montado en una PCB para facilitar la soldadura de los cables. Además, los pines de datos del conector USB son innecesarios por lo que los he removido para evitar posibles accidentes.
+            </p>
+
+            <h2>Modelos 3D</h2>
+            <div class="renderer-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Modelo</th>
+                            <th>Descarga</th>
+                            <th>Visualización</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Marco</td>
+                            <td><a href="./assets/3Dmodels/frame.stl" class="link">frame.stl</a></td>
+                            <td>
+                                <label for="frame" class="visualize">
+                                    <input type="checkbox" checked name="frame" id="frame">
+                                </label>
+                                
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Caja</td>
+                            <td><a href="./assets/3Dmodels/box.stl" class="link">box.stl</a></td>
+                            <td>
+                                <label for="box" class="visualize">
+                                    <input type="checkbox" checked name="box" id="box">
+                                </label>
+                                
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Panel frontal - Parte 1</td>
+                            <td><a href="./assets/3Dmodels/front0.stl" class="link">front0.stl</a></td>
+                            <td>
+                                <label for="front0" class="visualize">
+                                    <input type="checkbox" checked name="front0" id="front0">
+                                </label>
+                                
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Panel frontal - Parte 2</td>
+                            <td><a href="./assets/3Dmodels/front1.stl" class="link">front1.stl</a></td>
+                            <td>
+                                <label for="front1" class="visualize">
+                                    <input type="checkbox" checked name="front1" id="front1">
+                                </label>
+                                
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <script type="importmap">
+                {
+                    "imports": {
+                        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+                        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+                    }
+                }
+            </script>
+            <script type="module">
+                import * as THREE from 'three';
+                import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+                import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+
+                "use strict"
+                const frame_button = document.querySelector("#frame");
+                const box_button = document.querySelector("#box");
+                const front0_button = document.querySelector("#front0");
+                const front1_button = document.querySelector("#front1");
+
+                const scene = new THREE.Scene();
+                scene.background = new THREE.Color(0x222222);
+                scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+
+                const camera = new THREE.PerspectiveCamera( 75, 1, 0.1, 1000 );
+                const container = document.getElementsByClassName("renderer-container")[0];
+
+                const renderer = new THREE.WebGLRenderer();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                container.prepend(renderer.domElement);
+
+                const controls = new OrbitControls(camera, renderer.domElement);
+
+                camera.position.set(-100, 100, 200);
+                camera.lookAt(0, 0, 0);
+
+                const material = new THREE.MeshPhysicalMaterial({ color: 0xffffff, });
+                const lineMaterial = new THREE.LineBasicMaterial({ color: 0x000000 });
+
+                const loader = new STLLoader();
+                
+                function loadSTL(src, position, visualization_button) {
+                    loader.load(src, (geometry) => {
+
+                        const mesh = new THREE.Mesh(geometry, material);
+                        const edges = new THREE.EdgesGeometry(geometry, 25);
+                        const wireframe = new THREE.LineSegments(edges, lineMaterial);
+    
+                        mesh.add(wireframe);
+                        mesh.position.set(...position);
+
+                        scene.add(mesh);
+
+                        renderer.render(scene, camera);
+
+                        visualization_button.addEventListener("input", () => {
+                            mesh.visible = visualization_button.checked;
+                            renderer.render(scene, camera);
+                        });
+                    });
+                }
+
+                loadSTL("./assets/3Dmodels/frame.stl", [0, 0, -50], frame_button);
+                loadSTL("./assets/3Dmodels/box.stl", [0, 0, -50], box_button);
+                loadSTL("./assets/3Dmodels/front0.stl", [0, 0, -50], front0_button);
+                loadSTL("./assets/3Dmodels/front1.stl", [0, 0, -50], front1_button);
+
+                controls.addEventListener('change', () => {
+                    renderer.render(scene, camera);
+                });
+
+            </script>
+
+            <h2>Bibliografía</h2>
+            <ul>
+                <li><p><a href="./assets/ATX_Specification.pdf" class="link">ATX 2.01 specification - Intel corporation</a></p></li>
+                <li><p><a href="wikipedia.org/wiki/ATX" class="link">ATX specification - Wikipedia</a></p></li>
+            </ul>
+        </main>
+    </div>
+    <footer>
+        <small>Nicolas Blasquez</small>
+    </footer>
+</body>
+</html>

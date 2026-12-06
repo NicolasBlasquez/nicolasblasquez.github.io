@@ -15,7 +15,7 @@ function ArticleWebComponent({ classes = ["other"], title = "Example", link1 = "
         classList: `article${i} proyectArticle ` + classes.join(" "),
         innerHTML: `<div class='actions'>
                         <a href='${link1}'> <h1 class='title'>${title}</h1></a>
-                        <a href=${link2} class='github'><img src='assets/icons/SocialMedia/github.svg'></a>
+                        ${link2 != "" ? `<a href=${link2} class='github'><img src='assets/icons/SocialMedia/github.svg'></a>` : ""}
                     </div>
                     <style>.article${i}::before {background-image: url('${image}');}</style>`
     }));
@@ -23,11 +23,18 @@ function ArticleWebComponent({ classes = ["other"], title = "Example", link1 = "
 }
 
 ArticleWebComponent({
-    classes: ["entertainment", "unfinished", "new"],
+    classes: ["entertainment", "unfinished"],
     title: "Space Dog",
     link1: "https://nicolasblasquez.github.io/SpaceDogLegacy/",
     link2: "https://github.com/NicolasBlasquez/SpaceDogLegacy",
     image: "assets/pictures/spaceDog.png"
+});
+
+ArticleWebComponent({
+    classes: ["studies", "finished", "new"],
+    title: "Power supply",
+    link1: "articles/psu/",
+    image: "assets/pictures/psu.jpg"
 });
 
 const SEARCH_BAR = document.querySelector(".searchBar");
@@ -97,7 +104,15 @@ function ResourceWebComponent({ title = "Example", link = "", image }) {
 }
 
 ResourceWebComponent({
-    title: `Boostrap Icons`,
+    title: `Boostrap icons`,
     link: `https://icons.getbootstrap.com/`,
     image: `assets/pictures/bootstrapIcons.png`,
 });
+
+ResourceWebComponent({
+    title: `Artcraft`,
+    link: `https://github.com/storytold`,
+    image: `assets/pictures/artcraft.png`,
+});
+
+search();
